@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✈️ Aniversário do Bernardo — 6 Anos!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #0a1628;
+  --sky2: #0d2149;
+  --cloud: #e8f4fd;
+  --yellow: #FFD93D;
+  --orange: #FF6B35;
+  --blue: #4FC3F7;
+  --teal: #00BCD4;
+  --green: #69D84F;
+  --red: #FF4757;
+  --white: #ffffff;
+  --card-bg: rgba(255,255,255,0.07);
+  --card-border: rgba(255,255,255,0.15);
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+font-family: ‘Nunito’, sans-serif;
+background: var(–sky);
+color: var(–white);
+min-height: 100vh;
+overflow: hidden;
+user-select: none;
+}
+
+/* ===== STARS BG ===== */
+#stars-canvas {
+position: fixed; top:0; left:0; width:100%; height:100%;
+pointer-events: none; z-index: 0;
+}
+
+/* ===== CLOUDS ===== */
+.cloud {
+position: fixed; top: 0; pointer-events: none; z-index: 1;
+animation: cloudFloat linear infinite;
+opacity: 0.08;
+font-size: 80px;
+}
+@keyframes cloudFloat {
+from { transform: translateX(-200px); }
+to   { transform: translateX(110vw); }
+}
+
+/* ===== SCREENS ===== */
+.screen {
+position: fixed; inset:0;
+display: flex; flex-direction:column; align-items:center; justify-content:center;
+z-index: 10;
+transition: opacity 0.5s, transform 0.5s;
+padding: 20px;
+}
+.screen.hidden { opacity:0; pointer-events:none; transform:scale(0.96); }
+
+/* ===== HUB (AEROPORTO) ===== */
+#hub {
+background: linear-gradient(160deg, #0a1628 0%, #0d2149 60%, #0a1020 100%);
+}
+
+.hub-header {
+text-align: center;
+margin-bottom: 30px;
+}
+
+.hub-plane {
+font-size: 80px;
+animation: planeBob 3s ease-in-out infinite;
+display: block;
+filter: drop-shadow(0 0 30px rgba(79,195,247,0.6));
+}
+@keyframes planeBob {
+0%,100% { transform: translateY(0) rotate(-5deg); }
+50%      { transform: translateY(-15px) rotate(5deg); }
+}
+
+.hub-title {
+font-family: ‘Baloo 2’, cursive;
+font-size: clamp(32px,5vw,72px);
+font-weight: 900;
+line-height: 1;
+margin-top: 10px;
+background: linear-gradient(135deg, #FFD93D, #FF6B35, #FF6B9D);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+text-shadow: none;
+filter: drop-shadow(0 4px 20px rgba(255,107,53,0.4));
+}
+
+.hub-subtitle {
+font-size: clamp(14px,2vw,22px);
+color: var(–blue);
+font-weight: 700;
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-top: 8px;
+}
+
+/* DEPARTURE BOARD */
+.departure-board {
+background: #0a0f1a;
+border: 2px solid #1a3a5c;
+border-radius: 16px;
+padding: 20px 30px;
+width: 100%;
+max-width: 780px;
+box-shadow: 0 0 60px rgba(79,195,247,0.15), inset 0 0 40px rgba(0,0,0,0.5);
+}
+
+.board-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid #1a3a5c;
+padding-bottom: 12px;
+margin-bottom: 16px;
+}
+
+.board-title {
+font-size: 13px;
+letter-spacing: 4px;
+color: var(–yellow);
+text-transform: uppercase;
+font-weight: 800;
+}
+
+.board-time {
+font-size: 13px;
+color: var(–blue);
+letter-spacing: 2px;
+font-weight: 700;
+}
+
+.flight-row {
+display: grid;
+grid-template-columns: 80px 1fr 120px 100px;
+align-items: center;
+padding: 14px 10px;
+border-radius: 10px;
+margin-bottom: 10px;
+cursor: pointer;
+transition: all 0.3s;
+border: 1px solid transparent;
+gap: 12px;
+}
+.flight-row:hover, .flight-row:focus {
+background: rgba(79,195,247,0.1);
+border-color: rgba(79,195,247,0.3);
+transform: translateX(6px);
+}
+
+.flight-icon {
+font-size: 36px;
+text-align: center;
+filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+}
+
+.flight-info {}
+.flight-name {
+font-family: ‘Baloo 2’, cursive;
+font-size: clamp(16px, 2.5vw, 22px);
+font-weight: 800;
+color: var(–white);
+line-height: 1.1;
+}
+.flight-desc {
+font-size: 12px;
+color: rgba(255,255,255,0.5);
+font-weight: 600;
+margin-top: 2px;
+}
+
+.flight-code {
+font-size: 22px;
+font-weight: 900;
+color: var(–yellow);
+font-family: ‘Baloo 2’, cursive;
+letter-spacing: 1px;
+text-align: center;
+}
+
+.flight-status {
+text-align: center;
+}
+.status-badge {
+display: inline-block;
+padding: 5px 12px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 1px;
+text-transform: uppercase;
+}
+.status-ready   { background: rgba(105,216,79,0.2); color: #69D84F; border: 1px solid #69D84F; }
+.status-new     { background: rgba(255,107,53,0.2); color: #FF6B35; border: 1px solid #FF6B35; animation: pulse 2s infinite; }
+.status-waiting { background: rgba(79,195,247,0.2); color: #4FC3F7; border: 1px solid #4FC3F7; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* ===== MODAL WRAPPER ===== */
+.game-screen {
+background: linear-gradient(160deg, #0a1628 0%, #0d2149 100%);
+padding: 24px;
+max-width: 900px;
+width: 100%;
+max-height: 95vh;
+overflow-y: auto;
+border-radius: 24px;
+border: 1px solid rgba(255,255,255,0.1);
+box-shadow: 0 0 80px rgba(79,195,247,0.15);
+position: relative;
+}
+
+.btn-back {
+position: absolute;
+top: 18px; left: 18px;
+background: rgba(255,255,255,0.1);
+border: 1px solid rgba(255,255,255,0.2);
+color: white;
+border-radius: 12px;
+padding: 8px 18px;
+font-family: ‘Nunito’, sans-serif;
+font-size: 14px;
+font-weight: 800;
+cursor: pointer;
+transition: all 0.2s;
+z-index: 5;
+}
+.btn-back:hover { background: rgba(255,255,255,0.2); transform: translateX(-3px); }
+
+.game-title {
+font-family: ‘Baloo 2’, cursive;
+font-size: clamp(22px,4vw,44px);
+font-weight: 900;
+text-align: center;
+margin-bottom: 6px;
+}
+.game-subtitle {
+text-align: center;
+color: rgba(255,255,255,0.5);
+font-size: 14px;
+font-weight: 600;
+margin-bottom: 24px;
+}
+
+/* ===== QUIZ ===== */
+.quiz-hud {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+gap: 16px;
+}
+
+.hud-box {
+background: var(–card-bg);
+border: 1px solid var(–card-border);
+border-radius: 12px;
+padding: 10px 20px;
+text-align: center;
+}
+.hud-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); font-weight: 700; }
+.hud-value { font-family:‘Baloo 2’,cursive; font-size: 28px; font-weight: 900; color: var(–yellow); }
+
+.timer-ring {
+width: 70px; height: 70px;
+position: relative;
+flex-shrink: 0;
+}
+.timer-svg { transform: rotate(-90deg); }
+.timer-bg   { fill:none; stroke: rgba(255,255,255,0.1); stroke-width:5; }
+.timer-arc  { fill:none; stroke: var(–blue); stroke-width:5; stroke-linecap:round; transition: stroke-dashoffset 1s linear, stroke 0.3s; }
+.timer-num  {
+position:absolute; inset:0;
+display:flex; align-items:center; justify-content:center;
+font-family:‘Baloo 2’,cursive; font-size:22px; font-weight:900;
+}
+
+.quiz-card {
+background: var(–card-bg);
+border: 1px solid var(–card-border);
+border-radius: 20px;
+padding: 28px 32px;
+margin-bottom: 20px;
+text-align: center;
+}
+.quiz-emoji { font-size: 56px; margin-bottom: 14px; display:block; }
+.quiz-question {
+font-family: ‘Baloo 2’, cursive;
+font-size: clamp(18px,3vw,30px);
+font-weight: 800;
+line-height: 1.3;
+}
+
+.quiz-hint-btn {
+background: rgba(255,217,61,0.15);
+border: 1px dashed var(–yellow);
+color: var(–yellow);
+padding: 8px 20px;
+border-radius: 10px;
+font-family: ‘Nunito’, sans-serif;
+font-size: 14px;
+font-weight: 800;
+cursor: pointer;
+margin-top: 16px;
+transition: all 0.2s;
+}
+.quiz-hint-btn:hover { background: rgba(255,217,61,0.25); }
+
+.quiz-hint-text {
+margin-top: 12px;
+background: rgba(255,217,61,0.1);
+border-radius: 10px;
+padding: 12px 20px;
+font-size: 15px;
+font-weight: 700;
+color: var(–yellow);
+display: none;
+}
+.quiz-hint-text.visible { display: block; animation: fadeIn 0.3s; }
+
+.answer-btns {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 16px;
+}
+.btn-correct, .btn-wrong {
+padding: 18px;
+border: none;
+border-radius: 16px;
+font-family: ‘Baloo 2’, cursive;
+font-size: clamp(18px,2.5vw,28px);
+font-weight: 800;
+cursor: pointer;
+transition: all 0.2s;
+display: flex; align-items:center; justify-content:center; gap:10px;
+}
+.btn-correct {
+background: linear-gradient(135deg, #2ecc71, #27ae60);
+color: white;
+box-shadow: 0 6px 30px rgba(46,204,113,0.3);
+}
+.btn-correct:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(46,204,113,0.5); }
+.btn-wrong {
+background: linear-gradient(135deg, #e74c3c, #c0392b);
+color: white;
+box-shadow: 0 6px 30px rgba(231,76,60,0.3);
+}
+.btn-wrong:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(231,76,60,0.5); }
+
+.btn-next {
+width: 100%;
+padding: 16px;
+border: none;
+border-radius: 16px;
+background: linear-gradient(135deg, var(–blue), var(–teal));
+color: white;
+font-family: ‘Baloo 2’, cursive;
+font-size: 22px;
+font-weight: 800;
+cursor: pointer;
+opacity: 0; pointer-events: none;
+transition: all 0.3s;
+margin-top: 6px;
+}
+.btn-next.visible { opacity:1; pointer-events:all; animation: slideUp 0.3s; }
+.btn-next:hover { transform: translateY(-2px); }
+
+@keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+/* ===== FEEDBACK OVERLAY ===== */
+#feedback {
+position: fixed; inset:0;
+display:flex; flex-direction:column; align-items:center; justify-content:center;
+background: rgba(0,0,0,0.7);
+z-index: 200;
+opacity:0; pointer-events:none;
+transition: opacity 0.2s;
+}
+#feedback.show { opacity:1; pointer-events:none; }
+.feedback-big { font-size: 100px; animation: popIn 0.4s cubic-bezier(0.17,0.67,0.24,1.4); }
+.feedback-msg { font-family:‘Baloo 2’,cursive; font-size:36px; font-weight:900; margin-top:10px; animation: popIn 0.4s 0.1s both; }
+@keyframes popIn { from{transform:scale(0) rotate(-10deg)} to{transform:scale(1) rotate(0)} }
+
+/* ===== RESULT ===== */
+.result-box {
+text-align: center;
+padding: 20px;
+}
+.result-trophy { font-size: 80px; animation: trophy 1s ease-in-out infinite alternate; display:block; }
+@keyframes trophy { from{transform:scale(1) rotate(-5deg)} to{transform:scale(1.1) rotate(5deg)} }
+.result-big {
+font-family:‘Baloo 2’,cursive;
+font-size: clamp(28px,5vw,54px);
+font-weight: 900;
+margin: 10px 0;
+background: linear-gradient(135deg, var(–yellow), var(–orange));
+-webkit-background-clip: text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.result-score {
+font-family:‘Baloo 2’,cursive;
+font-size: 52px;
+font-weight: 900;
+color: var(–blue);
+}
+.result-msg { font-size: 18px; font-weight: 700; color: rgba(255,255,255,0.7); margin: 12px 0 24px; }
+.planes-row { font-size: 40px; margin: 16px 0; letter-spacing: 8px; }
+
+.btn-restart {
+background: linear-gradient(135deg, var(–orange), var(–yellow));
+border: none;
+border-radius: 16px;
+color: var(–sky);
+font-family: ‘Baloo 2’, cursive;
+font-size: 22px;
+font-weight: 900;
+padding: 16px 40px;
+cursor: pointer;
+transition: all 0.2s;
+box-shadow: 0 6px 30px rgba(255,107,53,0.4);
+}
+.btn-restart:hover { transform: translateY(-3px) scale(1.05); }
+
+/* ===== MEMORY ===== */
+.memory-grid {
+display: grid;
+gap: 12px;
+justify-content: center;
+margin: 0 auto 20px;
+}
+.mem-card {
+width: 90px; height: 90px;
+border-radius: 14px;
+background: linear-gradient(135deg, #0d2149, #1a3a5c);
+border: 2px solid rgba(79,195,247,0.3);
+display: flex; align-items:center; justify-content:center;
+font-size: 36px;
+cursor: pointer;
+transition: all 0.3s;
+perspective: 600px;
+position: relative;
+}
+.mem-card:hover { border-color: var(–blue); transform: scale(1.05); }
+.mem-card.flipped, .mem-card.matched {
+background: linear-gradient(135deg, #1a3a5c, #0d4a5c);
+border-color: var(–teal);
+}
+.mem-card.matched {
+background: linear-gradient(135deg, #0d4a20, #1a6a30);
+border-color: var(–green);
+animation: matchPop 0.4s cubic-bezier(0.17,0.67,0.24,1.4);
+}
+@keyframes matchPop { 0%{transform:scale(1)} 50%{transform:scale(1.3)} 100%{transform:scale(1)} }
+.mem-card-front { display:none; }
+.mem-card-back { font-size: 36px; }
+.mem-card.flipped .mem-card-back,
+.mem-card.matched .mem-card-back { display:none; }
+.mem-card.flipped .mem-card-front,
+.mem-card.matched .mem-card-front { display:block; }
+
+.memory-hud {
+display: flex; justify-content:space-between; align-items:center;
+margin-bottom: 18px; gap:12px;
+}
+
+/* ===== ADVENTURE ===== */
+.adv-scene {
+text-align: center;
+margin-bottom: 20px;
+}
+.adv-emoji { font-size: 80px; display:block; animation: adv-float 3s ease-in-out infinite; }
+@keyframes adv-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+.adv-text {
+background: var(–card-bg);
+border: 1px solid var(–card-border);
+border-radius: 16px;
+padding: 20px 24px;
+font-size: clamp(15px,2vw,20px);
+font-weight: 700;
+line-height: 1.6;
+margin-bottom: 20px;
+text-align: left;
+}
+.adv-text strong { color: var(–yellow); }
+.adv-text em { color: var(–blue); font-style:normal; }
+
+.adv-choices {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.adv-btn {
+background: var(–card-bg);
+border: 2px solid var(–card-border);
+border-radius: 16px;
+color: white;
+padding: 16px 24px;
+font-family: ‘Nunito’, sans-serif;
+font-size: clamp(15px,2vw,20px);
+font-weight: 800;
+cursor: pointer;
+transition: all 0.25s;
+text-align: left;
+line-height: 1.4;
+}
+.adv-btn:hover {
+background: rgba(79,195,247,0.15);
+border-color: var(–blue);
+transform: translateX(8px);
+}
+.adv-btn .choice-icon { font-size: 24px; margin-right: 12px; }
+
+.adv-progress {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-bottom: 16px;
+}
+.adv-dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+background: rgba(255,255,255,0.2);
+transition: all 0.3s;
+}
+.adv-dot.done { background: var(–green); }
+.adv-dot.current { background: var(–blue); transform: scale(1.4); }
+
+/* ===== CONFETTI ===== */
+.confetti-piece {
+position: fixed;
+width: 10px; height: 10px;
+pointer-events: none;
+z-index: 300;
+animation: confettiDrop 3s linear forwards;
+border-radius: 2px;
+}
+@keyframes confettiDrop {
+0%   { transform: translateY(-20px) rotate(0deg); opacity:1; }
+100% { transform: translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* KEYBOARD HINT */
+.kbd-hint {
+position: fixed;
+bottom: 16px; left: 50%;
+transform: translateX(-50%);
+font-size: 12px;
+color: rgba(255,255,255,0.3);
+font-weight: 600;
+letter-spacing: 1px;
+z-index: 20;
+pointer-events:none;
+}
+
+/* ===== SCROLL STYLE ===== */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.2); border-radius:3px; }
+</style>
+
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- HUB -->
+
+<div class="screen" id="screen-hub">
+  <div class="hub-header">
+    <span class="hub-plane">✈️</span>
+    <div class="hub-title">Feliz Aniversário, Bernardo!</div>
+    <div class="hub-subtitle">✦ Aeroporto da Aventura · 6 Anos ✦</div>
+  </div>
+
+  <div class="departure-board">
+    <div class="board-header">
+      <div class="board-title">🛫 Partidas — Escolha seu voo</div>
+      <div class="board-time" id="board-clock">-- : --</div>
+    </div>
+
+```
+<div class="flight-row" tabindex="0" onclick="goTo('quiz')" onkeydown="if(event.key==='Enter')goTo('quiz')">
+  <div class="flight-icon">🎯</div>
+  <div class="flight-info">
+    <div class="flight-name">Quiz do Piloto</div>
+    <div class="flight-desc">Responda sobre aviões · Adultos vs Bernardo</div>
+  </div>
+  <div class="flight-code">BER-001</div>
+  <div class="flight-status"><span class="status-badge status-ready">Pronto</span></div>
+</div>
+
+<div class="flight-row" tabindex="0" onclick="goTo('memory')" onkeydown="if(event.key==='Enter')goTo('memory')">
+  <div class="flight-icon">🧠</div>
+  <div class="flight-info">
+    <div class="flight-name">Memória no Hangar</div>
+    <div class="flight-desc">Encontre os pares de aviões e aeronaves</div>
+  </div>
+  <div class="flight-code">BER-002</div>
+  <div class="flight-status"><span class="status-badge status-new">Novo!</span></div>
+</div>
+
+<div class="flight-row" tabindex="0" onclick="goTo('adventure')" onkeydown="if(event.key==='Enter')goTo('adventure')">
+  <div class="flight-icon">🗺️</div>
+  <div class="flight-info">
+    <div class="flight-name">A Missão do Capitão Bernardo</div>
+    <div class="flight-desc">Uma aventura com escolhas · Você decide o fim!</div>
+  </div>
+  <div class="flight-code">BER-003</div>
+  <div class="flight-status"><span class="status-badge status-waiting">Embarque</span></div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- QUIZ -->
+
+<div class="screen hidden" id="screen-quiz">
+  <div class="game-screen">
+    <button class="btn-back" onclick="goTo('hub')">← Aeroporto</button>
+
+```
+<div id="quiz-play">
+  <div class="game-title">🎯 Quiz do Piloto</div>
+  <div class="game-subtitle">Adulto controla · Bernardo responde</div>
+
+  <div class="quiz-hud">
+    <div class="hud-box">
+      <div class="hud-label">Pontos</div>
+      <div class="hud-value" id="q-score">0</div>
+    </div>
+    <div class="timer-ring">
+      <svg class="timer-svg" viewBox="0 0 70 70" width="70" height="70">
+        <circle class="timer-bg" cx="35" cy="35" r="30"/>
+        <circle class="timer-arc" id="timer-arc" cx="35" cy="35" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-num" id="timer-num">30</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Pergunta</div>
+      <div class="hud-value" id="q-num">1/8</div>
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <span class="quiz-emoji" id="q-emoji">✈️</span>
+    <div class="quiz-question" id="q-text">Carregando...</div>
+    <button class="quiz-hint-btn" id="q-hint-btn" onclick="showQuizHint()">💡 Dica para o Bernardo</button>
+    <div class="quiz-hint-text" id="q-hint-text"></div>
+  </div>
+
+  <div class="answer-btns">
+    <button class="btn-correct" onclick="quizAnswer(true)">✅ Acertou!</button>
+    <button class="btn-wrong"   onclick="quizAnswer(false)">❌ Errou</button>
+  </div>
+  <button class="btn-next" id="btn-next-quiz" onclick="quizNext()">Próxima pergunta ✈️</button>
+</div>
+
+<div id="quiz-result" style="display:none">
+  <div class="result-box">
+    <span class="result-trophy" id="qr-trophy">🏆</span>
+    <div class="planes-row" id="qr-planes">✈️ ✈️ ✈️</div>
+    <div class="result-big" id="qr-title">Incrível!</div>
+    <div class="result-score" id="qr-score">0 pts</div>
+    <div class="result-msg" id="qr-msg">Bernardo é um piloto nato!</div>
+    <button class="btn-restart" onclick="quizRestart()">🔄 Voar de novo!</button>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- MEMORY -->
+
+<div class="screen hidden" id="screen-memory">
+  <div class="game-screen">
+    <button class="btn-back" onclick="goTo('hub')">← Aeroporto</button>
+
+```
+<div id="memory-play">
+  <div class="game-title">🧠 Memória no Hangar</div>
+  <div class="game-subtitle">Encontre os pares · Todos jogam juntos!</div>
+
+  <div class="memory-hud">
+    <div class="hud-box">
+      <div class="hud-label">Pares</div>
+      <div class="hud-value" id="m-pairs">0/8</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Tentativas</div>
+      <div class="hud-value" id="m-tries">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">Jogador</div>
+      <div class="hud-value" id="m-player" style="font-size:18px;color:var(--blue)">Bernardo</div>
+    </div>
+  </div>
+
+  <div class="memory-grid" id="memory-grid" style="grid-template-columns: repeat(4,90px)"></div>
+
+  <div style="text-align:center;margin-top:12px">
+    <button class="btn-restart" style="font-size:16px;padding:12px 28px" onclick="memoryRestart()">🔀 Embaralhar</button>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ADVENTURE -->
+
+<div class="screen hidden" id="screen-adventure">
+  <div class="game-screen">
+    <button class="btn-back" onclick="goTo('hub')">← Aeroporto</button>
+
+```
+<div class="game-title">🗺️ Capitão Bernardo</div>
+<div class="game-subtitle">Uma aventura no céu · Você escolhe o caminho!</div>
+
+<div class="adv-progress" id="adv-dots"></div>
+<div class="adv-scene">
+  <span class="adv-emoji" id="adv-emoji">✈️</span>
+</div>
+<div class="adv-text" id="adv-text"></div>
+<div class="adv-choices" id="adv-choices"></div>
+```
+
+  </div>
+</div>
+
+<!-- FEEDBACK -->
+
+<div id="feedback">
+  <div class="feedback-big" id="feedback-emoji"></div>
+  <div class="feedback-msg" id="feedback-msg"></div>
+</div>
+
+<div class="kbd-hint" id="kbd-hint">Teclado: H = Dica · ↑ = Acertou · ↓ = Errou · Enter = Próxima</div>
+
+<script>
+// ===== STARS =====
+(function(){
+  const c = document.getElementById('stars-canvas');
+  const ctx = c.getContext('2d');
+  function resize(){ c.width = innerWidth; c.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const stars = Array.from({length:120},()=>({
+    x: Math.random()*innerWidth, y: Math.random()*innerHeight,
+    r: Math.random()*1.5+0.3, a: Math.random(), da: (Math.random()-0.5)*0.01
+  }));
+  (function tick(){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      s.a = Math.max(0.1,Math.min(1,s.a+s.da));
+      if(s.a<=0.1||s.a>=1) s.da*=-1;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${s.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// ===== CLOUDS =====
+function spawnCloud(){
+  const c=document.createElement('div');
+  c.className='cloud';
+  c.textContent=['☁️','🌤️','⛅'][Math.floor(Math.random()*3)];
+  c.style.top=Math.random()*60+'vh';
+  c.style.fontSize=(40+Math.random()*60)+'px';
+  const dur=20+Math.random()*20;
+  c.style.animationDuration=dur+'s';
+  c.style.animationDelay=(-Math.random()*dur)+'s';
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),dur*1000+2000);
+}
+for(let i=0;i<5;i++) spawnCloud();
+setInterval(spawnCloud,8000);
+
+// ===== CLOCK =====
+function updateClock(){
+  const now=new Date();
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('board-clock').textContent=h+' : '+m;
+}
+updateClock(); setInterval(updateClock,1000);
+
+// ===== NAVIGATION =====
+let currentScreen='hub';
+function goTo(screen){
+  document.getElementById('screen-'+currentScreen).classList.add('hidden');
+  document.getElementById('screen-'+screen).classList.remove('hidden');
+  currentScreen=screen;
+  document.getElementById('kbd-hint').style.opacity = screen==='quiz'?'1':'0';
+  if(screen==='quiz') quizInit();
+  if(screen==='memory') memoryInit();
+  if(screen==='adventure') advInit();
+}
+
+// ===== CONFETTI =====
+function spawnConfetti(count=80){
+  const colors=['#FFD93D','#FF6B35','#69D84F','#4FC3F7','#FF6B9D','#FF4757','#ffffff'];
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.top='-20px';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(6+Math.random()*10)+'px';
+    el.style.height=(6+Math.random()*10)+'px';
+    el.style.animationDuration=(2+Math.random()*2)+'s';
+    el.style.animationDelay=(Math.random()*1)+'s';
+    el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  }
+}
+
+// ===== FEEDBACK =====
+let fbTimeout;
+function showFeedback(emoji,msg,duration=1400){
+  const el=document.getElementById('feedback');
+  document.getElementById('feedback-emoji').textContent=emoji;
+  document.getElementById('feedback-msg').textContent=msg;
+  el.classList.add('show');
+  clearTimeout(fbTimeout);
+  fbTimeout=setTimeout(()=>el.classList.remove('show'),duration);
+}
+
+// ============================================================
+// ===== QUIZ =====
+// ============================================================
+const QUIZ_QUESTIONS = [
+  { emoji:'✈️', text:'Como se chama a pessoa que pilota um avião?', hint:'Co... Piloto! 🎖️', answer:'Piloto ou Comandante' },
+  { emoji:'🛫', text:'Qual parte do avião faz ele voar quando abre as asas? Ela fica nas laterais!', hint:'A... Asas! 🐦', answer:'As asas (aerodinâmica)' },
+  { emoji:'🌍', text:'Se você quer ir de São Paulo para Paris de avião, quantos oceanos você cruza?', hint:'Atlântico! Conte: 1 oceano 🌊', answer:'1 oceano (Atlântico)' },
+  { emoji:'⛽', text:'O avião usa o mesmo combustível que o carro do papai?', hint:'Nãão! O avião usa querosene de aviação (QAV) 🛢️', answer:'Não! Usa querosene de aviação' },
+  { emoji:'🏁', text:'Como se chama a pista onde o avião decola e pousa?', hint:'Pis... ta de... Pouso! 🏃', answer:'Pista de pouso ou decolagem' },
+  { emoji:'🎒', text:'Como se chama o lugar onde ficamos dentro do avião para viajar?', hint:'Ca... bine! 💺', answer:'Cabine (ou fuselagem)' },
+  { emoji:'🌩️', text:'O avião consegue voar mesmo em dias de chuva ou tempestade?', hint:'Sim! O piloto usa instrumentos para voar nas nuvens ☁️', answer:'Sim, com instrumentos de navegação' },
+  { emoji:'🔢', text:'Quantas rodas tem um avião grande? Dica: tem na frente E nas asas!', hint:'Na frente: 2, nas asas: 4+4 = 10, 12 ou mais! 🛞', answer:'Entre 10 e 20 rodas (depende do modelo)' },
+];
+
+let quizState={};
+const TIMER=30;
+let timerInterval;
+
+function quizInit(){
+  quizState={q:0, score:0, hintUsed:false};
+  document.getElementById('quiz-play').style.display='block';
+  document.getElementById('quiz-result').style.display='none';
+  quizRender();
+}
+
+function quizRender(){
+  const q=QUIZ_QUESTIONS[quizState.q];
+  document.getElementById('q-num').textContent=(quizState.q+1)+'/'+QUIZ_QUESTIONS.length;
+  document.getElementById('q-score').textContent=quizState.score;
+  document.getElementById('q-emoji').textContent=q.emoji;
+  document.getElementById('q-text').innerHTML=q.text;
+  document.getElementById('q-hint-text').textContent=q.hint;
+  document.getElementById('q-hint-text').classList.remove('visible');
+  document.getElementById('q-hint-btn').style.display='block';
+  document.getElementById('btn-next-quiz').classList.remove('visible');
+  document.querySelectorAll('.btn-correct,.btn-wrong').forEach(b=>b.disabled=false);
+  quizState.hintUsed=false;
+  quizTimerStart();
+}
+
+function quizTimerStart(){
+  clearInterval(timerInterval);
+  let t=TIMER;
+  const arc=document.getElementById('timer-arc');
+  const num=document.getElementById('timer-num');
+  const circ=188.5;
+  function update(){
+    num.textContent=t;
+    arc.style.strokeDashoffset=circ*(1-t/TIMER);
+    arc.style.stroke=t>10?'#4FC3F7':t>5?'#FFD93D':'#FF4757';
+  }
+  update();
+  timerInterval=setInterval(()=>{
+    t--;
+    update();
+    if(t<=0){
+      clearInterval(timerInterval);
+      showFeedback('⏰','Tempo esgotado!');
+      lockAnswerBtns();
+      document.getElementById('btn-next-quiz').classList.add('visible');
+    }
+  },1000);
+}
+
+function showQuizHint(){
+  document.getElementById('q-hint-text').classList.add('visible');
+  document.getElementById('q-hint-btn').style.display='none';
+  quizState.hintUsed=true;
+}
+
+function lockAnswerBtns(){
+  document.querySelectorAll('.btn-correct,.btn-wrong').forEach(b=>b.disabled=true);
+}
+
+function quizAnswer(correct){
+  clearInterval(timerInterval);
+  lockAnswerBtns();
+  if(correct){
+    const pts=quizState.hintUsed?5:10;
+    quizState.score+=pts;
+    document.getElementById('q-score').textContent=quizState.score;
+    showFeedback('🎉','Acertou! +'+pts+' pontos!');
+    spawnConfetti(40);
+  } else {
+    showFeedback('😅','Quase! A resposta certa: '+QUIZ_QUESTIONS[quizState.q].answer);
+  }
+  document.getElementById('btn-next-quiz').classList.add('visible');
+}
+
+function quizNext(){
+  quizState.q++;
+  if(quizState.q>=QUIZ_QUESTIONS.length){
+    quizShowResult();
+  } else {
+    quizRender();
+  }
+}
+
+function quizShowResult(){
+  document.getElementById('quiz-play').style.display='none';
+  document.getElementById('quiz-result').style.display='block';
+  const s=quizState.score;
+  const max=QUIZ_QUESTIONS.length*10;
+  let trophy,title,msg,planes;
+  if(s>=max*0.8){ trophy='🏆'; title='Bernardo é um Piloto!'; msg='Nota máxima no exame de voo! 🌟'; planes='✈️✈️✈️'; spawnConfetti(120); setTimeout(()=>spawnConfetti(80),800); }
+  else if(s>=max*0.5){ trophy='🥈'; title='Copiloto Incrível!'; msg='Mais um voo e você será comandante!'; planes='✈️✈️'; spawnConfetti(60); }
+  else { trophy='🎓'; title='Cadete em Treinamento!'; msg='Continue estudando, piloto! O céu te espera!'; planes='✈️'; }
+  document.getElementById('qr-trophy').textContent=trophy;
+  document.getElementById('qr-title').textContent=title;
+  document.getElementById('qr-score').textContent=s+' pts';
+  document.getElementById('qr-msg').textContent=msg;
+  document.getElementById('qr-planes').textContent=planes;
+}
+
+function quizRestart(){ quizInit(); }
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown',e=>{
+  if(currentScreen!=='quiz') return;
+  const visible=document.getElementById('btn-next-quiz').classList.contains('visible');
+  if(e.key==='h'||e.key==='H') showQuizHint();
+  if(e.key==='ArrowUp'||e.key==='1') { if(!document.querySelector('.btn-correct').disabled) quizAnswer(true); }
+  if(e.key==='ArrowDown'||e.key==='2') { if(!document.querySelector('.btn-wrong').disabled) quizAnswer(false); }
+  if((e.key==='Enter'||e.key===' ')&&visible) quizNext();
+});
+
+// ============================================================
+// ===== MEMORY =====
+// ============================================================
+const MEM_EMOJIS = ['✈️','🚀','🛸','🚁','🛩️','🪂','🌍','🏔️'];
+let memState={};
+let memLock=false;
+
+function memoryInit(){
+  memState={
+    cards: shuffle([...MEM_EMOJIS,...MEM_EMOJIS].map((e,i)=>({id:i,emoji:e,flipped:false,matched:false}))),
+    firstPick:null,
+    pairs:0,
+    tries:0,
+    player:0,
+    players:['Bernardo','Adulto 1','Adulto 2']
+  };
+  memLock=false;
+  renderMemory();
+}
+
+function renderMemory(){
+  document.getElementById('m-pairs').textContent=memState.pairs+'/'+MEM_EMOJIS.length;
+  document.getElementById('m-tries').textContent=memState.tries;
+  document.getElementById('m-player').textContent=memState.players[memState.player%memState.players.length];
+  const grid=document.getElementById('memory-grid');
+  grid.innerHTML='';
+  memState.cards.forEach((card,i)=>{
+    const el=document.createElement('div');
+    el.className='mem-card'+(card.flipped?' flipped':'')+(card.matched?' matched':'');
+    el.innerHTML='<span class="mem-card-front">'+card.emoji+'</span><span class="mem-card-back">🛩️</span>';
+    if(!card.matched&&!card.flipped) el.onclick=()=>memFlip(i);
+    grid.appendChild(el);
+  });
+}
+
+function memFlip(idx){
+  if(memLock) return;
+  const card=memState.cards[idx];
+  if(card.flipped||card.matched) return;
+  card.flipped=true;
+  renderMemory();
+  if(!memState.firstPick){
+    memState.firstPick=idx;
+  } else {
+    const first=memState.firstPick;
+    memState.firstPick=null;
+    memState.tries++;
+    memLock=true;
+    setTimeout(()=>{
+      if(memState.cards[first].emoji===card.emoji){
+        memState.cards[first].matched=true;
+        card.matched=true;
+        memState.pairs++;
+        memLock=false;
+        renderMemory();
+        if(memState.pairs===MEM_EMOJIS.length){
+          setTimeout(()=>{
+            showFeedback('🏆','Parabéns! Hangar completo!',2000);
+            spawnConfetti(120);
+          },300);
+        } else {
+          showFeedback('✅','Par encontrado! Jogue de novo!',900);
+        }
+      } else {
+        memState.cards[first].flipped=false;
+        card.flipped=false;
+        memState.player++;
+        memLock=false;
+        renderMemory();
+        showFeedback('🔄',memState.players[memState.player%memState.players.length]+' é a sua vez!',900);
+      }
+    },900);
+  }
+}
+
+function memoryRestart(){ memoryInit(); }
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// ============================================================
+// ===== ADVENTURE =====
+// ============================================================
+const ADV_STORY = [
+  {
+    emoji:'✈️',
+    text:'<strong>Capitão Bernardo</strong> estava no cockpit do avião mais incrível do mundo — o <em>Super Jato BER-6</em>! Era uma manhã ensolarada no Aeroporto das Nuvens. O co-piloto entrou correndo: <strong>"Capitão! Temos uma missão urgente! Escolha o destino!"</strong>',
+    choices:[
+      { icon:'🏝️', text:'Voar para a Ilha dos Dinossauros escondida nas nuvens!', next:1 },
+      { icon:'🌌', text:'Subir até o espaço e visitar a Estação Espacial!', next:2 },
+    ]
+  },
+  {
+    emoji:'🦖',
+    text:'O <em>Super Jato BER-6</em> rompeu as nuvens e lá estava: <strong>a Ilha dos Dinossauros!</strong> Dinossauros amigáveis agitavam as patinhas na pista de pouso improvisada. Um T-Rex gigante tinha uma mochila... cheia de presentes! <strong>"Capitão, o que fazemos?"</strong>',
+    choices:[
+      { icon:'🎁', text:'Pousar e buscar os presentes do T-Rex!', next:3 },
+      { icon:'🌋', text:'Sobrevoar o vulcão mágico da ilha primeiro!', next:4 },
+    ]
+  },
+  {
+    emoji:'🚀',
+    text:'O avião ganhou asas espaciais e subiu, subiu, subiu! Lá no espaço, os <strong>astronautas da Estação Espacial</strong> estavam com um problema: o robô deles, o <em>Robo-Bê</em>, tinha escapado e estava flutuando! <strong>"Capitão Bernardo, você pode nos ajudar?"</strong>',
+    choices:[
+      { icon:'🤖', text:'Fazer uma manobra espacial e pegar o Robo-Bê!', next:5 },
+      { icon:'🌙', text:'Fazer uma pausa e visitar a Lua antes!', next:6 },
+    ]
+  },
+  {
+    emoji:'🎁',
+    text:'<strong>Bernardo pousou o avião COM PERFEIÇÃO</strong> — nem uma folha foi amassada! O T-Rex abriu a mochila: <strong>bolo, balões e um queijo de astronauta!</strong> Todos os dinossauros cantaram parabéns! Perguntaram: <strong>"Quer que a gente te leve para casa ou prefere mais aventura?"</strong>',
+    choices:[
+      { icon:'🏠', text:'Voar de volta para casa com o bolo!', next:'ending-dino' },
+      { icon:'✈️', text:'Uma última aventura antes de voltar!', next:4 },
+    ]
+  },
+  {
+    emoji:'🌋',
+    text:'O vulcão explodiu... mas em vez de lava, saíram <strong>milhares de aviõezinhos de papel coloridos!</strong> Cada um trazia uma mensagem carinhosa. O Capitão Bernardo abriu um: <strong>"Feliz Aniversário, o melhor piloto do mundo! Com amor, o Universo."</strong>',
+    choices:[
+      { icon:'🏠', text:'Guardar os aviõezinhos e voltar para casa!', next:'ending-volcano' },
+      { icon:'🤗', text:'Compartilhar os aviõezinhos com todo mundo!', next:'ending-volcano' },
+    ]
+  },
+  {
+    emoji:'🤖',
+    text:'<strong>Bernardo fez a manobra mais precisa da história da aviação espacial!</strong> O Robo-Bê foi capturado e deu um abraço no Capitão. Os astronautas bateram palmas. O Robo-Bê disse: <strong>"Sou seu agora, Bernardo! Para sempre! Missão cumprida, Capitão!"</strong>',
+    choices:[
+      { icon:'🏠', text:'Voltar para a Terra como herói!', next:'ending-space' },
+    ]
+  },
+  {
+    emoji:'🌙',
+    text:'A Lua era feita de <strong>sorvete de baunilha!</strong> Bernardo saiu do avião com um capacete e lambeu a Lua. Saborosa! Deixou sua marca: <strong>"Bernardo esteve aqui · 6 anos · O melhor piloto"</strong>. Os aliens lunares aplaudiram de pé.',
+    choices:[
+      { icon:'🤖', text:'Agora sim, resgatar o Robo-Bê!', next:5 },
+      { icon:'🏠', text:'Voltar para casa com a barriga feliz!', next:'ending-moon' },
+    ]
+  },
+];
+
+const ADV_ENDINGS={
+  'ending-dino':{ emoji:'🦖🎂', title:'Parabéns, Capitão Bernardo!', text:'Você trouxe o bolo dos dinossauros para a festa! Todos os seus amigos e família ganharam um pedaço. O T-Rex prometeu aparecer no próximo aniversário. Missão cumprida, Piloto! ✈️🎉' },
+  'ending-volcano':{ emoji:'✈️🌋', title:'O Piloto dos Aviõezinhos!', text:'Bernardo distribuiu todos os aviõezinhos de papel pelo mundo. Cada pessoa que ganhou um ficou feliz por um ano inteiro. O universo todo sabia: o melhor piloto de 6 anos existia! 🌍💛' },
+  'ending-space':{ emoji:'🤖🏆', title:'Herói do Espaço!', text:'Bernardo voltou para a Terra como o maior herói espacial da história. O Robo-Bê virou seu co-piloto para sempre. A NASA enviou uma mensagem: "Quando você crescer, o lugar é seu!" 🚀⭐' },
+  'ending-moon':{ emoji:'🌙🍦', title:'O Astronauta Guloso!', text:'Bernardo voltou da Lua com a barriga cheia e um sorriso gigante. Deixou sua marca no único lugar que importa: a Lua de sorvete. Por isso ela fica amarelinha quando você olha para o céu! 🌕✨' },
+};
+
+let advState={};
+
+function advInit(){
+  advState={ step:0, history:[] };
+  advRender();
+}
+
+function advRender(){
+  const step=advState.step;
+  if(typeof step==='string'&&step.startsWith('ending')){
+    advShowEnding(step); return;
+  }
+  const scene=ADV_STORY[step];
+  document.getElementById('adv-emoji').textContent=scene.emoji;
+  document.getElementById('adv-text').innerHTML=scene.text;
+  const choices=document.getElementById('adv-choices');
+  choices.innerHTML='';
+  scene.choices.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='adv-btn';
+    btn.innerHTML='<span class="choice-icon">'+c.icon+'</span>'+c.text;
+    btn.onclick=()=>{ advState.history.push(step); advState.step=c.next; advRender(); };
+    choices.appendChild(btn);
+  });
+  // dots
+  const dots=document.getElementById('adv-dots');
+  dots.innerHTML='';
+  const total=3;
+  for(let i=0;i<total;i++){
+    const d=document.createElement('div');
+    const isDone=advState.history.length>i;
+    const isCurrent=advState.history.length===i;
+    d.className='adv-dot'+(isDone?' done':isCurrent?' current':'');
+    dots.appendChild(d);
+  }
+}
+
+function advShowEnding(key){
+  const e=ADV_ENDINGS[key];
+  document.getElementById('adv-emoji').textContent=e.emoji;
+  document.getElementById('adv-dots').innerHTML='<div class="adv-dot done"></div><div class="adv-dot done"></div><div class="adv-dot done" style="background:var(--yellow)"></div>';
+  document.getElementById('adv-text').innerHTML='<strong style="font-size:1.2em;color:var(--yellow)">'+e.title+'</strong><br><br>'+e.text;
+  const choices=document.getElementById('adv-choices');
+  choices.innerHTML='';
+  spawnConfetti(100);
+  const btn=document.createElement('button');
+  btn.className='adv-btn';
+  btn.innerHTML='<span class="choice-icon">🔄</span>Nova aventura! Escolher outro caminho';
+  btn.onclick=advInit;
+  choices.appendChild(btn);
+}
+
+// ===== INIT =====
+memoryInit();
+</script>
+
+</body>
+</html>
